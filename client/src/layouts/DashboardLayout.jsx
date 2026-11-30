@@ -201,9 +201,11 @@ const DashboardLayout = () => {
             {/* Sidebar Brand Header */}
             <div className="h-16 flex items-center justify-between px-4 sm:px-5 border-b border-slate-800 shrink-0">
                 <Link to="/" className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-primary-600 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-primary-950/50 shrink-0">
-                        H
-                    </div>
+                    <img
+                        src="/favicon.svg?v=4"
+                        alt="HRMS Portal"
+                        className="w-9 h-9 rounded-xl shadow-lg shadow-primary-950/50 shrink-0"
+                    />
                     {!isCollapsed && (
                         <span className="text-base font-extrabold tracking-tight text-white truncate">
                             HRMS Portal

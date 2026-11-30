@@ -215,9 +215,11 @@ const LoginPage = () => {
             >
                 <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 ${theme.logoBg} rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg transition-colors duration-300`}>
-                            H
-                        </div>
+                        <img
+                            src="/favicon.svg?v=4"
+                            alt="HRMS Portal"
+                            className="w-10 h-10 rounded-xl shadow-lg shrink-0"
+                        />
                         <span className="text-lg font-extrabold tracking-tight">HRMS Portal</span>
                     </div>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-bold text-white border border-white/20">
@@ -263,9 +265,11 @@ const LoginPage = () => {
                 <div className="w-full max-w-md space-y-5">
                     {/* Mobile Brand Header */}
                     <div className="flex items-center justify-center gap-3 lg:hidden">
-                        <div className={`w-10 h-10 ${theme.logoBg} rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md transition-colors duration-300`}>
-                            H
-                        </div>
+                        <img
+                            src="/favicon.svg?v=4"
+                            alt="HRMS Portal"
+                            className="w-10 h-10 rounded-xl shadow-md shrink-0"
+                        />
                         <span className="text-xl font-extrabold text-slate-900 tracking-tight">HRMS Portal</span>
                     </div>
 
