@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="hrms-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="hrms-accent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+    <filter id="hrms-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Modern Rounded Squircle Base -->
+  <rect width="64" height="64" rx="16" fill="url(#hrms-gradient)" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1.5" />
+
+  <!-- HR Symbolism: Two Team Members Connected in the Shape of "H" -->
+  <g filter="url(#hrms-shadow)" fill="url(#hrms-accent)">
+    <!-- Team Member Avatars (Heads) -->
+    <circle cx="23" cy="16.5" r="4.5" />
+    <circle cx="41" cy="16.5" r="4.5" />
+
+    <!-- Left Pillar (Body / H-Left) -->
+    <rect x="18.5" y="24.5" width="9" height="23" rx="4.5" />
+    <!-- Right Pillar (Body / H-Right) -->
+    <rect x="36.5" y="24.5" width="9" height="23" rx="4.5" />
+    <!-- Synergy Crossbar (Connecting Link / H-Bar) -->
+    <rect x="18.5" y="32" width="27" height="8" rx="4" />
+  </g>
+
+  <!-- Pulse Status Indicator (Active / Verified HRMS) -->
+  <circle cx="48.5" cy="48.5" r="4" fill="#10B981" stroke="#1D4ED8" stroke-width="1.5" />
+</svg>
