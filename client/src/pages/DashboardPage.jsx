@@ -246,6 +246,28 @@ const DashboardPage = () => {
         );
     };
 
+    const todayStr = currentTime.toLocaleDateString('en-CA');
+    const todayHoliday = allHolidays.find(h => {
+        const holDate = new Date(h.date).toLocaleDateString('en-CA');
+        return holDate === todayStr;
+    });
+
+    const todayAnnouncementHoliday = announcements.find(a => {
+        const text = `${a.title || ''} ${a.message || ''}`.toLowerCase();
+        return text.includes('holiday') && (
+            text.includes('today') ||
+            text.includes('november-30') ||
+            text.includes('november 30') ||
+            text.includes('nov 30') ||
+            text.includes('nov-30')
+        );
+    });
+
+    const effectiveTodayHoliday = todayHoliday || (todayAnnouncementHoliday ? {
+        name: todayAnnouncementHoliday.title,
+        type: 'company'
+    } : null);
+
     return (
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
@@ -295,6 +317,13 @@ const DashboardPage = () => {
                                 {currentTime.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
                             </p>
                         </div>
+
+                        {effectiveTodayHoliday && (
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-50 border border-blue-200/70 text-blue-800 text-xs font-semibold shadow-xs">
+                                <CalendarDays size={15} className="text-blue-600 shrink-0" />
+                                <span>Company Holiday: <strong className="font-bold">{effectiveTodayHoliday.name}</strong></span>
+                            </div>
+                        )}
 
                         {!attendance?.checkIn?.time ? (
                             <button
@@ -486,17 +515,70 @@ const DashboardPage = () => {
                     </div>
                 </div>
 
-                {/* Who's Out Today */}
+                {/* Who's Out Today / Holiday */}
                 <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
                     <div className="border-b border-slate-100 px-6 py-4 flex items-center justify-between bg-slate-50/50">
                         <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                            <UserCheck size={16} className="text-emerald-600" />
+                            <UserCheck size={16} className={effectiveTodayHoliday ? "text-blue-600" : "text-emerald-600"} />
                             On Leave Today
                         </h3>
-                        <span className="text-xs font-semibold text-slate-500">{onLeaveToday.length} out</span>
+                        {effectiveTodayHoliday ? (
+                            <span className="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 rounded-lg flex items-center gap-1.5 shadow-xs">
+                                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+                                Company Holiday
+                            </span>
+                        ) : (
+                            <span className="text-xs font-semibold text-slate-500">{onLeaveToday.length} out</span>
+                        )}
                     </div>
                     <div className="p-5 flex-1 max-h-[280px] overflow-y-auto space-y-2.5">
-                        {onLeaveToday.length === 0 ? (
+                        {effectiveTodayHoliday && onLeaveToday.length === 0 ? (
+                            <div className="py-7 text-center flex flex-col items-center justify-center">
+                                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3 border border-blue-100 shadow-xs">
+                                    <CalendarDays size={24} />
+                                </div>
+                                <p className="text-sm font-bold text-slate-900">
+                                    {effectiveTodayHoliday.name}
+                                </p>
+                                <p className="text-xs font-medium text-slate-500 mt-1 max-w-[240px]">
+                                    Company Holiday • Entire organization is off today
+                                </p>
+                                <span className="text-[11px] font-semibold text-blue-700 bg-blue-50 border border-blue-100/80 px-3 py-1 rounded-xl mt-3 inline-block">
+                                    Office Closed • Enjoy your holiday! 🎉
+                                </span>
+                            </div>
+                        ) : effectiveTodayHoliday && onLeaveToday.length > 0 ? (
+                            <>
+                                <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-100 text-blue-800 text-xs font-medium flex items-center gap-2 mb-2">
+                                    <CalendarDays size={16} className="text-blue-600 shrink-0" />
+                                    <span><strong>{effectiveTodayHoliday.name}</strong> — Company Holiday</span>
+                                </div>
+                                {onLeaveToday.map((leave) => (
+                                    <div key={leave._id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                        <div className="flex items-center gap-3 min-w-0">
+                                            <div className="w-9 h-9 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden">
+                                                {leave.employee?.profilePhoto ? (
+                                                    <img src={leave.employee.profilePhoto} alt="" className="w-full h-full object-cover" />
+                                                ) : (
+                                                    <span>{leave.employee?.firstName?.[0]}{leave.employee?.lastName?.[0]}</span>
+                                                )}
+                                            </div>
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-bold text-slate-900 truncate">
+                                                    {leave.employee?.firstName} {leave.employee?.lastName}
+                                                </p>
+                                                <p className="text-[11px] text-slate-500 truncate">
+                                                    {leave.employee?.designation || leave.employee?.department}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <span className="text-[11px] font-semibold text-slate-500 shrink-0">
+                                            Until {new Date(leave.endDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                        </span>
+                                    </div>
+                                ))}
+                            </>
+                        ) : onLeaveToday.length === 0 ? (
                             <div className="py-10 text-center">
                                 <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 inline-block px-3.5 py-2 rounded-xl">
                                     Everyone is available today
