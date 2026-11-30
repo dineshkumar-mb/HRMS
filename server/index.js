@@ -24,13 +24,14 @@ app.use(cookieParser());
 
 // Security middleware
 app.use(helmet());
+
 app.use(cors({
     origin: [
         process.env.CLIENT_URL,
         'https://hrms-ecru-three.vercel.app',
-        'http://localhost:5173',
-        'http://localhost:5000'
-    ],
+        /^http:\/\/localhost(:\d+)?$/,
+        /^http:\/\/127\.0\.0\.1(:\d+)?$/
+    ].filter(Boolean),
     credentials: true
 }));
 
